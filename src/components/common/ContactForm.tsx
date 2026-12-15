@@ -12,9 +12,10 @@ export function ContactForm() {
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    const form = e.currentTarget;
     setLoading(true);
 
-    const formData = new FormData(e.currentTarget);
+    const formData = new FormData(form);
     const data = {
       name: formData.get('name'),
       email: formData.get('email'),
@@ -36,7 +37,7 @@ export function ContactForm() {
           title: 'Message sent!',
           description: result.message,
         });
-        e.currentTarget.reset();
+        form.reset();
       } else {
         toast({
           title: 'Error',
@@ -58,12 +59,12 @@ export function ContactForm() {
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
       <div className="grid sm:grid-cols-2 gap-4">
-        <Input name="name" placeholder="Your Name" required disabled={loading} />
-        <Input name="email" type="email" placeholder="Your Email" required disabled={loading} />
+        <Input name="name" placeholder="Your Name" autoComplete="name" required disabled={loading} />
+        <Input name="email" type="email" placeholder="Your Email" autoComplete="email" required disabled={loading} />
       </div>
-      <Input name="subject" placeholder="Subject" required disabled={loading} />
+      <Input name="subject" placeholder="Subject" autoComplete="off" required disabled={loading} />
       <Textarea name="message" placeholder="Your Message" rows={5} required disabled={loading} />
-      <Button type="submit" className="w-full transition-transform duration-300 hover:scale-105" size="lg" disabled={loading}>
+      <Button type="submit" className="w-full" size="lg" disabled={loading}>
         {loading ? 'Sending...' : 'Send Message'}
       </Button>
     </form>

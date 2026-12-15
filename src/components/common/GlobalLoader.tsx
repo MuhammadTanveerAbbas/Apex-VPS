@@ -14,7 +14,7 @@ const GlobalLoader = () => {
       const timer = setTimeout(() => {
         setLoading(false);
         sessionStorage.setItem('initial-load', 'true');
-      }, 5000);
+      }, 800);
       return () => clearTimeout(timer);
     } else {
       setLoading(false);
@@ -24,7 +24,7 @@ const GlobalLoader = () => {
   useEffect(() => {
     if (sessionStorage.getItem('initial-load')) {
       setLoading(true);
-      const timer = setTimeout(() => setLoading(false), 800);
+      const timer = setTimeout(() => setLoading(false), 250);
       return () => clearTimeout(timer);
     }
   }, [pathname]);

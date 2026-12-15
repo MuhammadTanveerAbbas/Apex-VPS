@@ -31,22 +31,21 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { countries } from "@/lib/data";
 import {
+  Activity,
   ArrowRight,
   Award,
   BadgeCheck,
+  CalendarX,
   Check,
   CheckCircle,
   ChevronRight,
   Contact,
   Cpu,
-  GanttChart,
   Globe,
   HardDrive,
+  Headphones,
   HelpCircle,
   LifeBuoy,
   Lock,
@@ -57,10 +56,6 @@ import {
   Server,
   ShieldCheck,
   Stars,
-  Ticket,
-  Users,
-  Wifi,
-  Wind,
   Zap,
 } from "lucide-react";
 import Image from "next/image";
@@ -73,18 +68,17 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { PricingPlan } from "@/lib/types";
-import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
-import { SkypeIcon } from "@/components/icons/SkypeIcon";
-import { TelegramIcon } from "@/components/icons/TelegramIcon";
 import dynamic from "next/dynamic";
 import { StructuredData } from "@/components/common/StructuredData";
+import { OpenChatButton } from "@/components/common/OpenChatButton";
+import { Footer } from "@/components/common/Footer";
 
-const WhatsAppWidget = dynamic(() => import("@/components/common/WhatsAppWidget").then(mod => ({ default: mod.WhatsAppWidget })), {
+const ChatWidget = dynamic(() => import("@/components/common/ChatWidget").then(mod => ({ default: mod.ChatWidget })), {
   loading: () => null
 });
 
 const ContactForm = dynamic(() => import("@/components/common/ContactForm").then(mod => ({ default: mod.ContactForm })), {
-  loading: () => <div className="animate-pulse bg-gray-200 h-64 rounded-lg" />
+  loading: () => <div className="h-64 animate-pulse rounded-xl bg-muted" />
 });
 
 export default function Home() {
@@ -197,127 +191,53 @@ export default function Home() {
       <StructuredData />
       <div className="flex flex-col bg-background text-foreground">
         {/* Hero Section */}
-        <section
-          id="hero"
-          className="relative w-full overflow-hidden pt-32 md:pt-24 pb-32 md:pb-32"
-        >
-          {/* Animated Gradient Mesh Background */}
-          <div className="absolute inset-0 bg-gradient-to-br from-blue-50 via-white to-purple-50 dark:from-gray-950 dark:via-gray-900 dark:to-blue-950/30" />
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(59,130,246,0.15),transparent_50%)] dark:bg-[radial-gradient(circle_at_30%_20%,rgba(59,130,246,0.25),transparent_50%)]" />
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_60%,rgba(168,85,247,0.15),transparent_50%)] dark:bg-[radial-gradient(circle_at_70%_60%,rgba(168,85,247,0.25),transparent_50%)]" />
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(14,165,233,0.08),transparent_70%)]" />
+        <section id="hero" className="relative w-full overflow-hidden border-b border-border/60">
+          <div className="container relative mx-auto px-4 py-20 md:px-6 md:py-32">
+            <div className="mx-auto flex max-w-4xl flex-col items-center text-center">
+              <p className="mb-6 inline-flex items-center gap-2 rounded-full border bg-background px-3.5 py-1.5 text-xs font-medium text-muted-foreground shadow-sm sm:gap-2.5 sm:px-4 sm:text-sm">
+                <Activity className="size-3.5 shrink-0 text-emerald-600 sm:size-4" aria-hidden="true" />
+                Secure · Fast · Reliable
+              </p>
 
-          {/* Animated Orbs */}
-          <div
-            className="absolute top-1/4 left-[10%] w-96 h-96 bg-gradient-to-r from-blue-400/30 to-cyan-400/30 dark:from-blue-500/20 dark:to-cyan-500/20 rounded-full blur-3xl animate-pulse"
-            style={{ animationDuration: "4s" }}
-          />
-          <div
-            className="absolute bottom-1/4 right-[10%] w-[500px] h-[500px] bg-gradient-to-l from-purple-400/30 to-pink-400/30 dark:from-purple-500/20 dark:to-pink-500/20 rounded-full blur-3xl animate-pulse"
-            style={{ animationDuration: "6s", animationDelay: "1s" }}
-          />
-          <div
-            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gradient-to-tr from-indigo-400/20 to-blue-400/20 dark:from-indigo-500/15 dark:to-blue-500/15 rounded-full blur-3xl animate-pulse"
-            style={{ animationDuration: "8s", animationDelay: "2s" }}
-          />
+              <h1 className="font-headline text-[clamp(2.5rem,7vw,6rem)] font-semibold leading-[1.03] tracking-tight text-foreground">
+                Enterprise servers.
+                <br />
+                <span className="text-primary">Startup prices.</span>
+              </h1>
 
-          {/* Grid Pattern Overlay */}
-          <div className="absolute inset-0 bg-[linear-gradient(rgba(0,0,0,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(0,0,0,0.03)_1px,transparent_1px)] dark:bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:64px_64px] [mask-image:radial-gradient(ellipse_80%_50%_at_50%_50%,black,transparent)]" />
+              <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground md:text-xl">
+                Deploy a Linux VPS or Windows RDP in under a minute. NVMe
+                storage, full root access, DDoS protection, and 24/7 support
+                across 21+ regions.
+              </p>
 
-          <div className="container mx-auto px-4 md:px-6 text-center relative z-10">
-            {/* Badge */}
-            <div className="inline-flex items-center gap-1.5 md:gap-2 mb-4 md:mb-8 px-2 md:px-4 py-1 md:py-2 rounded-full bg-gradient-to-r from-blue-500/10 via-purple-500/10 to-pink-500/10 dark:from-blue-500/20 dark:via-purple-500/20 dark:to-pink-500/20 border border-blue-200/50 dark:border-blue-500/30 backdrop-blur-xl shadow-lg shadow-blue-500/10">
-              <span className="relative flex h-1.5 w-1.5 md:h-2 md:w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-1.5 w-1.5 md:h-2 md:w-2 bg-blue-500"></span>
-              </span>
-              <span className="text-[10px] sm:text-xs md:text-sm font-semibold bg-gradient-to-r from-blue-600 to-purple-600 dark:from-blue-400 dark:to-purple-400 bg-clip-text text-transparent">
-                Deploy in 60s • 21+ Locations • 99.9% Uptime
-              </span>
-            </div>
+              <div className="mt-8 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row">
+                <Button asChild size="lg" className="h-12 px-6 text-base md:h-14 md:px-8 md:text-lg">
+                  <Link href="/pricing">
+                    Start deploying
+                    <ArrowRight className="ml-2 size-4 md:size-5" />
+                  </Link>
+                </Button>
+                <Button asChild size="lg" variant="outline" className="h-12 px-6 text-base md:h-14 md:px-8 md:text-lg">
+                  <Link href="#features">
+                    <Globe className="mr-2 size-4 md:size-5" />
+                    Explore locations
+                  </Link>
+                </Button>
+              </div>
 
-            {/* Main Headline */}
-            <h1 className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl xl:text-8xl font-extrabold font-headline tracking-tight mb-4 md:mb-8 leading-[1.1] px-2">
-              <span className="block text-gray-900 dark:text-white mb-1 md:mb-2">
-                Enterprise Servers.
-              </span>
-              <span className="block bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 dark:from-blue-400 dark:via-purple-400 dark:to-pink-400 bg-clip-text text-transparent animate-gradient bg-[length:200%_auto]">
-                Startup Prices.
-              </span>
-            </h1>
-
-            {/* Subheadline */}
-            <p className="max-w-3xl mx-auto text-sm sm:text-base md:text-xl lg:text-2xl text-gray-700 dark:text-gray-300 mb-6 md:mb-10 leading-relaxed font-medium px-4">
-              Deploy blazing fast{" "}
-              <span className="text-gray-900 dark:text-white font-bold">
-                Linux VPS
-              </span>{" "}
-              or{" "}
-              <span className="text-gray-900 dark:text-white font-bold">
-                Windows RDP
-              </span>{" "}
-              in under a minute.{" "}
-              <span className="text-blue-600 dark:text-blue-400 font-bold">
-                NVMe storage
-              </span>
-              ,{" "}
-              <span className="text-purple-600 dark:text-purple-400 font-bold">
-                full root access
-              </span>
-              , and{" "}
-              <span className="text-pink-600 dark:text-pink-400 font-bold">
-                global reach
-              </span>
-              .
-            </p>
-
-            {/* CTA Buttons */}
-            <div className="flex flex-col sm:flex-row justify-center gap-2 md:gap-4 mb-6 md:mb-10 px-4">
-              <Button
-                asChild
-                size="lg"
-                className="group text-xs sm:text-sm md:text-base px-4 sm:px-6 md:px-10 py-3 sm:py-4 md:py-7 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 shadow-2xl shadow-blue-500/30 hover:shadow-blue-500/50 transition-all duration-300 hover:scale-105 border-0"
-              >
-                <Link href="/pricing">
-                  <Zap className="mr-1 sm:mr-2 size-3 sm:size-4 md:size-5 group-hover:rotate-12 transition-transform" />
-                  Start Deploying Now
-                  <ArrowRight className="ml-1 sm:ml-2 size-3 sm:size-4 md:size-5 group-hover:translate-x-1 transition-transform" />
-                </Link>
-              </Button>
-              <Button
-                asChild
-                size="lg"
-                variant="outline"
-                className="text-xs sm:text-sm md:text-base px-4 sm:px-6 md:px-10 py-3 sm:py-4 md:py-7 backdrop-blur-xl bg-white/50 dark:bg-gray-900/50 border-2 border-gray-300 dark:border-gray-700 hover:bg-white dark:hover:bg-gray-900 hover:border-gray-400 dark:hover:border-gray-600 shadow-lg"
-              >
-                <Link href="#features">
-                  <Globe className="mr-1 sm:mr-2 size-3 sm:size-4 md:size-5" />
-                  Explore Locations
-                </Link>
-              </Button>
-            </div>
-
-            {/* Trust Indicators */}
-            <div className="flex flex-wrap items-center justify-center gap-x-2 sm:gap-x-4 md:gap-x-8 gap-y-1 md:gap-y-3 text-[10px] sm:text-xs md:text-sm font-medium px-4">
-              <span className="flex items-center gap-1 md:gap-2 text-gray-700 dark:text-gray-300">
-                <div className="flex items-center justify-center w-3 sm:w-4 md:w-5 h-3 sm:h-4 md:h-5 rounded-full bg-green-500/20 dark:bg-green-500/30">
-                  <Check className="size-2 sm:size-2.5 md:size-3 text-green-600 dark:text-green-400 stroke-[3]" />
-                </div>
-                14 day money back
-              </span>
-
-              <span className="flex items-center gap-1 md:gap-2 text-gray-700 dark:text-gray-300">
-                <div className="flex items-center justify-center w-3 sm:w-4 md:w-5 h-3 sm:h-4 md:h-5 rounded-full bg-green-500/20 dark:bg-green-500/30">
-                  <Check className="size-2 sm:size-2.5 md:size-3 text-green-600 dark:text-green-400 stroke-[3]" />
-                </div>
-                Cancel anytime
-              </span>
-              <span className="flex items-center gap-1 md:gap-2 text-gray-700 dark:text-gray-300">
-                <div className="flex items-center justify-center w-3 sm:w-4 md:w-5 h-3 sm:h-4 md:h-5 rounded-full bg-green-500/20 dark:bg-green-500/30">
-                  <Check className="size-2 sm:size-2.5 md:size-3 text-green-600 dark:text-green-400 stroke-[3]" />
-                </div>
-                24/7 support
-              </span>
+              <ul className="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-muted-foreground md:text-base">
+                {[
+                  { icon: ShieldCheck, label: "14 day money back" },
+                  { icon: CalendarX, label: "Cancel anytime" },
+                  { icon: Headphones, label: "24/7 support" },
+                ].map(({ icon: Icon, label }) => (
+                  <li key={label} className="flex items-center gap-2">
+                    <Icon className="size-4 text-primary md:size-[18px]" aria-hidden="true" />
+                    {label}
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </section>
@@ -344,15 +264,13 @@ export default function Home() {
               </p>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {whyChooseUsFeatures.map((feature, index) => (
+              {whyChooseUsFeatures.map((feature) => (
                 <Card
                   key={feature.title}
-                  className="group relative overflow-hidden bg-card/50 backdrop-blur-sm border transition-all duration-500 hover:shadow-2xl hover:border-primary/50 hover:-translate-y-2"
-                  style={{ animationDelay: `${index * 100}ms` }}
+                  className="group relative overflow-hidden border bg-card transition-colors duration-300 hover:border-primary/40"
                 >
-                  <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-purple-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                   <CardContent className="relative flex flex-col items-start gap-4 p-6">
-                    <div className="p-3 rounded-xl bg-primary/10 text-primary group-hover:scale-110 transition-transform duration-300">
+                    <div className="rounded-lg bg-primary/10 p-3 text-primary">
                       {feature.icon}
                     </div>
                     <h3 className="text-lg font-bold text-card-foreground">
@@ -389,13 +307,12 @@ export default function Home() {
               </p>
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 max-w-5xl mx-auto">
-              {topCountries.map((country, index) => (
+              {topCountries.map((country) => (
                 <Button
                   asChild
                   key={country.code}
                   variant="outline"
-                  className="group h-auto py-4 px-3 justify-center gap-2 bg-card/50 backdrop-blur-sm border transition-all duration-300 hover:scale-105 hover:bg-card hover:border-primary/50 hover:shadow-lg"
-                  style={{ animationDelay: `${index * 50}ms` }}
+                  className="group h-auto justify-center gap-2 border bg-card px-3 py-4 transition-colors duration-300 hover:border-primary/50 hover:bg-muted/50"
                 >
                   <Link
                     href={`/pricing?country=${country.code}`}
@@ -452,21 +369,20 @@ export default function Home() {
               {popularPlans.map((plan, index) => (
                 <Card
                   key={plan.id}
-                  className={`group relative flex flex-col transition-all duration-500 hover:shadow-2xl hover:-translate-y-3 ${
+                  className={`group relative flex flex-col transition-colors duration-300 ${
                     plan.mostPopular
-                      ? "border-primary shadow-lg shadow-primary/10 scale-105"
+                      ? "border-primary shadow-sm"
                       : "border hover:border-primary/50"
                   }`}
                 >
                   {plan.mostPopular && (
-                    <div className="absolute -top-4 left-1/2 -translate-x-1/2 z-10">
-                      <Badge className="bg-gradient-to-r from-blue-600 to-purple-600 text-white border-0 px-4 py-1 shadow-lg">
-                        <Stars className="size-3 mr-1 fill-current" />
+                    <div className="absolute -top-4 left-1/2 z-10 -translate-x-1/2">
+                      <Badge className="border-0 px-4 py-1">
+                        <Stars className="mr-1 size-3 fill-current" />
                         Most Popular
                       </Badge>
                     </div>
                   )}
-                  <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-purple-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-lg" />
                   <CardHeader className="text-center relative z-10 pb-8">
                     <div className="text-sm font-semibold text-muted-foreground mb-2">
                       {plan.region}
@@ -494,13 +410,7 @@ export default function Home() {
                     </ul>
                   </CardContent>
                   <CardFooter className="relative z-10 pt-6">
-                    <Button
-                      asChild
-                      className={`w-full transition-all duration-300 hover:scale-105 ${
-                        plan.mostPopular ? "shadow-lg shadow-primary/25" : ""
-                      }`}
-                      size="lg"
-                    >
+                    <Button asChild className="w-full" size="lg">
                       <Link
                         href={`/pricing?country=${
                           countries.find((c) =>
@@ -538,7 +448,7 @@ export default function Home() {
         {/* Global Infrastructure Section */}
         <section
           id="map"
-          className="py-16 md:py-24 bg-gradient-to-b from-muted/30 to-background relative overflow-hidden"
+          className="relative overflow-hidden bg-muted/30 py-16 md:py-24"
         >
           <div className="absolute inset-0 bg-grid-pattern opacity-[0.02]" />
           <div className="container mx-auto px-4 md:px-6 relative z-10">
@@ -556,7 +466,7 @@ export default function Home() {
                 Sub-50ms latency guaranteed.
               </p>
             </div>
-            <div className="relative w-full max-w-6xl mx-auto aspect-video sm:aspect-[2.4/1] rounded-2xl overflow-hidden border shadow-2xl bg-card/50 backdrop-blur-sm mb-12">
+            <div className="relative mx-auto mb-12 aspect-video w-full max-w-6xl overflow-hidden rounded-xl border bg-card sm:aspect-[2.4/1]">
               <Image
                 src="https://i.postimg.cc/nVKxWdwb/World.png"
                 alt="ApexVPS global network infrastructure map showing 21+ data center locations across North America, Europe, Asia Pacific, and other regions"
@@ -570,24 +480,24 @@ export default function Home() {
               />
             </div>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto">
-              <div className="bg-card/50 backdrop-blur-sm border rounded-xl p-6 text-center hover:scale-105 transition-transform duration-300">
+              <div className="rounded-xl border bg-card p-6 text-center">
                 <Globe className="size-8 text-primary mx-auto mb-3" />
                 <p className="text-3xl font-bold text-foreground mb-1">21+</p>
                 <p className="text-sm text-muted-foreground">
                   Global Locations
                 </p>
               </div>
-              <div className="bg-card/50 backdrop-blur-sm border rounded-xl p-6 text-center hover:scale-105 transition-transform duration-300">
+              <div className="rounded-xl border bg-card p-6 text-center">
                 <CheckCircle className="size-8 text-primary mx-auto mb-3" />
                 <p className="text-3xl font-bold text-foreground mb-1">99.9%</p>
                 <p className="text-sm text-muted-foreground">Uptime SLA</p>
               </div>
-              <div className="bg-card/50 backdrop-blur-sm border rounded-xl p-6 text-center hover:scale-105 transition-transform duration-300">
+              <div className="rounded-xl border bg-card p-6 text-center">
                 <LifeBuoy className="size-8 text-primary mx-auto mb-3" />
                 <p className="text-3xl font-bold text-foreground mb-1">24/7</p>
                 <p className="text-sm text-muted-foreground">Expert Support</p>
               </div>
-              <div className="bg-card/50 backdrop-blur-sm border rounded-xl p-6 text-center hover:scale-105 transition-transform duration-300">
+              <div className="rounded-xl border bg-card p-6 text-center">
                 <Network className="size-8 text-primary mx-auto mb-3" />
                 <p className="text-3xl font-bold text-foreground mb-1">
                   100Gbps
@@ -699,16 +609,13 @@ export default function Home() {
         {/* Ready to Experience Section */}
         <section
           id="cta"
-          className="py-16 md:py-24 bg-gradient-to-b from-background to-muted/30 relative overflow-hidden"
+          className="relative overflow-hidden bg-muted/30 py-16 md:py-24"
         >
           <div className="absolute inset-0 bg-grid-pattern opacity-[0.02]" />
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-gradient-to-r from-blue-500/10 to-purple-500/10 rounded-full blur-3xl" />
-          <div className="container mx-auto px-4 md:px-6 text-center relative z-10">
-            <div className="bg-gradient-to-br from-card/80 to-card/40 backdrop-blur-xl p-10 md:p-16 rounded-3xl shadow-2xl border border-primary/20 max-w-5xl mx-auto relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl" />
-              <div className="absolute bottom-0 left-0 w-64 h-64 bg-purple-500/5 rounded-full blur-3xl" />
+          <div className="container relative z-10 mx-auto px-4 text-center md:px-6">
+            <div className="relative mx-auto max-w-5xl overflow-hidden rounded-2xl border bg-card p-6 sm:p-10 md:p-16">
               <div className="relative z-10">
-                <div className="inline-flex items-center justify-center p-4 rounded-2xl bg-gradient-to-br from-primary/20 to-purple-500/20 mb-6">
+                <div className="mb-6 inline-flex items-center justify-center rounded-xl bg-primary/10 p-4">
                   <Zap className="size-10 text-primary" />
                 </div>
                 <h2 className="text-3xl md:text-5xl font-bold font-headline text-foreground/90 mb-4">
@@ -719,21 +626,21 @@ export default function Home() {
                   back to building.
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-10">
-                  <div className="bg-background/50 backdrop-blur-sm rounded-xl p-6 border">
+                  <div className="rounded-xl border bg-background p-6">
                     <CheckCircle className="size-8 text-green-500 mx-auto mb-3" />
                     <p className="text-3xl font-bold text-foreground mb-1">
                       99.9%
                     </p>
                     <p className="text-sm text-muted-foreground">Uptime SLA</p>
                   </div>
-                  <div className="bg-background/50 backdrop-blur-sm rounded-xl p-6 border">
+                  <div className="rounded-xl border bg-background p-6">
                     <Zap className="size-8 text-yellow-500 mx-auto mb-3" />
                     <p className="text-3xl font-bold text-foreground mb-1">
                       &lt;60s
                     </p>
                     <p className="text-sm text-muted-foreground">Deploy Time</p>
                   </div>
-                  <div className="bg-background/50 backdrop-blur-sm rounded-xl p-6 border">
+                  <div className="rounded-xl border bg-background p-6">
                     <LifeBuoy className="size-8 text-blue-500 mx-auto mb-3" />
                     <p className="text-3xl font-bold text-foreground mb-1">
                       24/7
@@ -742,29 +649,20 @@ export default function Home() {
                   </div>
                 </div>
                 <div className="flex flex-col sm:flex-row justify-center gap-4">
-                  <Button
-                    asChild
-                    size="lg"
-                    className="text-base px-8 py-6 shadow-lg shadow-primary/25 hover:shadow-xl hover:shadow-primary/30 transition-all duration-300 hover:scale-105"
-                  >
+                  <Button asChild size="lg" className="h-12 px-8 text-base">
                     <Link href="/pricing">
                       <Zap className="mr-2 size-5" />
                       Deploy Your Server Now
                     </Link>
                   </Button>
-                  <Button
-                    asChild
-                    size="lg"
-                    variant="outline"
-                    className="text-base px-8 py-6 backdrop-blur-sm border-2"
-                  >
+                  <Button asChild size="lg" variant="outline" className="h-12 px-8 text-base">
                     <Link href="/#contact">
                       <MessageCircle className="mr-2 size-5" />
                       Talk to Sales
                     </Link>
                   </Button>
                 </div>
-                <div className="flex items-center justify-center gap-6 text-sm text-muted-foreground mt-6">
+                <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-muted-foreground">
                   <span className="flex items-center gap-1.5">
                     <Check className="size-4 text-green-500" /> 14-day refund
                   </span>
@@ -808,12 +706,7 @@ export default function Home() {
                         Our expert team is always on hand to help with any
                         questions.
                       </p>
-                      <a
-                        href="#"
-                        className="text-primary text-sm font-medium mt-1 inline-block"
-                      >
-                        Live Chat Now
-                      </a>
+                      <OpenChatButton />
                     </div>
                   </div>
                   <div className="flex items-start gap-4">
@@ -868,7 +761,8 @@ export default function Home() {
             </div>
           </div>
         </section>
-        <WhatsAppWidget />
+        <ChatWidget />
+        <Footer />
       </div>
     </>
   );

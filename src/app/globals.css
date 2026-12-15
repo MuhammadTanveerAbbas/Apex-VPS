@@ -2,10 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-body {
-  font-family: Arial, Helvetica, sans-serif;
-}
-
 @layer base {
   :root {
     --background: 0 0% 100%;
@@ -42,40 +38,6 @@ body {
     --sidebar-border: 214.3 31.8% 91.4%;
     --sidebar-ring: 217.2 91.2% 59.8%;
   }
-  .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-    --primary: 217.2 91.2% 59.8%;
-    --primary-foreground: 210 40% 98%;
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 217.2 91.2% 59.8%;
-    --chart-1: 220 70% 50%;
-    --chart-2: 160 60% 45%;
-    --chart-3: 30 80% 55%;
-    --chart-4: 280 65% 60%;
-    --chart-5: 340 75% 55%;
-    --sidebar-background: 222.2 84% 4.9%;
-    --sidebar-foreground: 210 40% 98%;
-    --sidebar-primary: 217.2 91.2% 59.8%;
-    --sidebar-primary-foreground: 222.2 47.4% 11.2%;
-    --sidebar-accent: 217.2 32.6% 17.5%;
-    --sidebar-accent-foreground: 210 40% 98%;
-    --sidebar-border: 217.2 32.6% 17.5%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
-  }
 }
 
 @layer base {
@@ -93,44 +55,23 @@ body {
   *:focus-visible {
     @apply outline-2 outline-offset-2 outline-primary;
   }
-  
+
   /* Performance optimizations */
   img {
     content-visibility: auto;
   }
-  
-  .animate-pulse {
-    will-change: opacity;
+
+  /* Hide scrollbars everywhere. Scrolling itself is untouched:
+     wheel, touch, keyboard and overflow-auto/scroll keep working. */
+  * {
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* legacy Edge and IE */
   }
-  
-  .animate-bounce {
-    will-change: transform;
-  }
-  
-  /* Custom scrollbar styling */
-  .overflow-y-auto::-webkit-scrollbar {
-    width: 6px;
-  }
-  
-  .overflow-y-auto::-webkit-scrollbar-track {
-    background: hsl(var(--muted));
-    border-radius: 3px;
-  }
-  
-  .overflow-y-auto::-webkit-scrollbar-thumb {
-    background: hsl(var(--primary) / 0.3);
-    border-radius: 3px;
-    transition: background 0.2s ease;
-  }
-  
-  .overflow-y-auto::-webkit-scrollbar-thumb:hover {
-    background: hsl(var(--primary) / 0.5);
-  }
-  
-  /* Firefox scrollbar */
-  .overflow-y-auto {
-    scrollbar-width: thin;
-    scrollbar-color: hsl(var(--primary) / 0.3) hsl(var(--muted));
+
+  *::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Edge, Opera */
+    width: 0;
+    height: 0;
   }
 }
 
@@ -140,34 +81,19 @@ body {
                       linear-gradient(to bottom, hsl(var(--foreground) / 0.1) 1px, transparent 1px);
     background-size: 40px 40px;
   }
-  
-  .animate-float {
-    animation: float 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
-  
-  .animate-glow {
-    animation: glow 2s ease-in-out infinite alternate;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
-}
-
-@keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-20px); }
-}
-
-@keyframes glow {
-  from { box-shadow: 0 0 20px rgba(59, 130, 246, 0.5); }
-  to { box-shadow: 0 0 30px rgba(59, 130, 246, 0.8), 0 0 40px rgba(147, 51, 234, 0.5); }
-}
-
-@keyframes gradient {
-  0%, 100% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-}
-
-.animate-gradient {
-  animation: gradient 8s ease infinite;
-  will-change: background-position;
 }
 
 @layer components {
@@ -178,7 +104,7 @@ body {
   .loader-wrapper .container_SevMini {
     @apply flex flex-col items-center justify-center;
   }
-  
+
   .loader-wrapper .Ghost {
     transform: translate(0px, -25px);
     z-index: -1;
@@ -188,15 +114,15 @@ body {
   .loader-wrapper .SevMini {
     animation: rebote 4s infinite ease-in-out;
   }
-  
+
   .loader-wrapper #strobe_led1 {
     animation: estroboscopico 0.5s infinite;
   }
-  
+
   .loader-wrapper #strobe_color1 {
     animation: estroboscopico2 0.8s infinite;
   }
-  
+
   .loader-wrapper #strobe_color3 {
     animation: estroboscopico1 0.8s infinite;
     animation-delay: 3s;

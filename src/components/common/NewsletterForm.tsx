@@ -12,9 +12,10 @@ export function NewsletterForm() {
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    const form = e.currentTarget;
     setLoading(true);
 
-    const formData = new FormData(e.currentTarget);
+    const formData = new FormData(form);
     const email = formData.get('email');
 
     try {
@@ -31,7 +32,7 @@ export function NewsletterForm() {
           title: 'Subscribed!',
           description: result.message,
         });
-        e.currentTarget.reset();
+        form.reset();
       } else {
         toast({
           title: 'Error',
@@ -58,7 +59,8 @@ export function NewsletterForm() {
         placeholder="Enter your email" 
         required
         disabled={loading}
-        className="bg-gray-800 border-gray-700 text-white placeholder-gray-500 focus:ring-primary focus:border-primary" 
+        autoComplete="email"
+        aria-label="Email address"
       />
       <Button type="submit" variant="default" size="icon" aria-label="Subscribe" disabled={loading}>
         <ChevronRight />

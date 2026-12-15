@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import PricingContent from "@/components/pricing/PricingContent";
+import { Footer } from "@/components/common/Footer";
 import Loading from "./loading";
 
 export const metadata: Metadata = {
@@ -18,6 +19,7 @@ export default function PricingPage() {
   return (
     <Suspense fallback={<Loading />}>
       <PricingContent />
+      <Footer />
     </Suspense>
   );
 }

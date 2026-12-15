@@ -4,7 +4,7 @@ export function StructuredData() {
     '@type': 'Organization',
     name: 'ApexVPS',
     url: 'https://apexvps.com',
-    logo: 'https://apexvps.com/logo.png',
+    logo: 'https://apexvps.com/icon',
     description: 'High-performance VPS and RDP hosting with 21+ global locations',
     contactPoint: {
       '@type': 'ContactPoint',
@@ -34,11 +34,6 @@ export function StructuredData() {
       lowPrice: '5.99',
       highPrice: '40.00',
       offerCount: '21',
-    },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '4.8',
-      reviewCount: '0',
     },
   };
 

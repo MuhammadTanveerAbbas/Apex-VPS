@@ -18,11 +18,9 @@ function PricingContentInner() {
 
   return (
     <div className="bg-background">
-      <section className="relative overflow-hidden py-20 md:py-28 bg-gradient-to-b from-muted/50 to-background">
+      <section className="relative overflow-hidden border-b bg-muted/30 py-20 md:py-28">
         <div className="absolute inset-0 bg-grid-pattern opacity-[0.02]" />
-        <div className="absolute top-20 left-10 w-72 h-72 bg-blue-400/10 rounded-full blur-3xl" />
-        <div className="absolute bottom-20 right-10 w-96 h-96 bg-purple-400/10 rounded-full blur-3xl" />
-        <div className="container mx-auto px-4 md:px-6 text-center relative z-10">
+        <div className="container relative z-10 mx-auto px-4 text-center md:px-6">
           <Badge variant="outline" className="mb-6">
             Pricing
           </Badge>

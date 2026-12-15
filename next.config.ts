@@ -13,6 +13,7 @@ const nextConfig: NextConfig = {
     deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048],
     imageSizes: [16, 32, 48, 64, 96, 128, 256],
     minimumCacheTTL: 31536000,
+    qualities: [75, 85],
     dangerouslyAllowSVG: true,
     contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
   },
@@ -23,6 +24,7 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
+        // Security headers on every route.
         source: '/:path*',
         headers: [
           {
@@ -48,37 +50,14 @@ const nextConfig: NextConfig = {
           {
             key: 'Permissions-Policy',
             value: 'camera=(), microphone=(), geolocation=()'
-          },
-          {
-            key: 'Cache-Control',
-            value: 'public, max-age=31536000, immutable'
           }
         ],
       },
     ];
   },
-  serverExternalPackages: ['@genkit-ai/googleai', 'genkit', '@genkit-ai/next'],
   experimental: {
-    optimizePackageImports: ['lucide-react', '@radix-ui/react-icons', '@radix-ui/react-slot'],
+    optimizePackageImports: ['lucide-react', '@radix-ui/react-slot'],
     webVitalsAttribution: ['CLS', 'LCP'],
-  },
-  webpack: (config, { isServer }) => {
-    if (isServer) {
-      config.externals = [
-        ...(config.externals || []), 
-        'genkit',
-        '@genkit-ai/googleai',
-        '@genkit-ai/firebase', 
-        '@opentelemetry/exporter-jaeger'
-      ];
-    }
-    
-    config.ignoreWarnings = [
-      { module: /node_modules\/@opentelemetry/ },
-      { module: /node_modules\/handlebars/ },
-      { module: /node_modules\/@genkit-ai/ },
-    ];
-    return config;
   },
 };
 

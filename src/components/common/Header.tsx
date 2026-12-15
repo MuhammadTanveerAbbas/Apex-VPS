@@ -14,7 +14,6 @@ import {
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { useState } from "react";
-import { ThemeSwitcher } from "./ThemeSwitcher";
 
 const navLinks = [
   { href: "/", label: "Home" },
@@ -36,11 +35,11 @@ export function Header() {
       <div className="container mx-auto flex h-16 items-center justify-between px-4 md:px-6">
         <Link href="/" className="flex items-center gap-3 group">
           <div className="relative">
-            <Logo className="h-9 w-9 transition-transform group-hover:scale-110" />
+            <Logo className="h-9 w-9" />
           </div>
-          <h1 className="font-bold font-headline text-xl bg-gradient-to-r from-primary via-primary/80 to-primary/60 bg-clip-text text-transparent">
+          <span className="font-headline text-xl font-bold text-foreground">
             ApexVPS
-          </h1>
+          </span>
         </Link>
         <nav className="hidden md:flex items-center gap-6 text-sm font-medium">
           {navLinks.map((link) => (
@@ -71,7 +70,6 @@ export function Header() {
               <MessageCircle />
             </Link>
           </Button>
-          <ThemeSwitcher />
           <div className="md:hidden">
             <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
               <SheetTrigger asChild>

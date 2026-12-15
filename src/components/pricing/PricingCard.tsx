@@ -30,19 +30,18 @@ export function PricingCard({ plan, country }: PricingCardProps) {
 
   return (
     <Card className={cn(
-      "group relative flex flex-col transition-all duration-500 hover:shadow-2xl hover:-translate-y-3",
-      plan.mostPopular ? "border-primary shadow-lg shadow-primary/10 scale-105" : "border hover:border-primary/50"
+      "group relative flex flex-col transition-colors duration-300",
+      plan.mostPopular ? "border-primary shadow-sm" : "border hover:border-primary/50"
     )}>
       {plan.mostPopular && (
-        <div className="absolute -top-4 left-1/2 -translate-x-1/2 z-10">
-          <div className="bg-gradient-to-r from-blue-600 to-purple-600 text-white px-4 py-1.5 text-sm font-bold rounded-full flex items-center gap-1.5 shadow-lg">
+        <div className="absolute -top-4 left-1/2 z-10 -translate-x-1/2">
+          <div className="flex items-center gap-1.5 rounded-full bg-primary px-4 py-1.5 text-sm font-medium text-primary-foreground">
             <Star className="size-3 fill-current" />
             Most Popular
           </div>
         </div>
       )}
-      <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-purple-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-lg" />
-      <CardHeader className="text-center relative z-10 pb-8">
+      <CardHeader className="relative z-10 pb-8 text-center">
         <CardTitle className="text-2xl mb-4">{plan.name}</CardTitle>
         <div className="h-[60px] flex items-baseline justify-center gap-1">
           {formattedPrice ? (
@@ -66,10 +65,7 @@ export function PricingCard({ plan, country }: PricingCardProps) {
         </ul>
       </CardContent>
       <CardFooter className="relative z-10 pt-6">
-        <Button asChild className={cn(
-          "w-full transition-all duration-300 hover:scale-105",
-          plan.mostPopular && "shadow-lg shadow-primary/25"
-        )} size="lg">
+        <Button className="w-full" size="lg">
           <a href={whmcsUrl} target="_blank" rel="noopener noreferrer">
             Get Started
             <ArrowRight className="ml-2 size-4" />

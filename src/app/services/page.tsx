@@ -12,6 +12,7 @@ export const metadata: Metadata = {
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { ArrowRight, Check, HardDrive, Server, Wind } from "lucide-react";
 import Link from "next/link";
+import { Footer } from "@/components/common/Footer";
 
 const services = [
   {
@@ -55,11 +56,9 @@ const services = [
 export default function ServicesPage() {
   return (
     <div className="bg-background">
-      <section className="relative overflow-hidden py-20 md:py-28 bg-gradient-to-b from-muted/50 to-background">
+      <section className="relative overflow-hidden border-b bg-muted/30 py-20 md:py-28">
         <div className="absolute inset-0 bg-grid-pattern opacity-[0.02]" />
-        <div className="absolute top-20 left-10 w-72 h-72 bg-blue-400/10 rounded-full blur-3xl" />
-        <div className="absolute bottom-20 right-10 w-96 h-96 bg-purple-400/10 rounded-full blur-3xl" />
-        <div className="container mx-auto px-4 md:px-6 text-center relative z-10">
+        <div className="container relative z-10 mx-auto px-4 text-center md:px-6">
           <div className="inline-flex items-center justify-center p-3 rounded-2xl bg-primary/10 mb-6">
             <Server className="size-8 text-primary" />
           </div>
@@ -77,11 +76,10 @@ export default function ServicesPage() {
       <section className="py-16 md:py-24 relative">
         <div className="container mx-auto px-4 md:px-6">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-stretch max-w-6xl mx-auto">
-            {services.map((service, index) => (
-              <Card key={service.title} className="group flex flex-col relative overflow-hidden bg-card/50 backdrop-blur-sm transition-all duration-500 hover:shadow-2xl hover:border-primary/50 hover:-translate-y-3" style={{ animationDelay: `${index * 100}ms` }}>
-                <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-purple-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                <CardHeader className="items-center text-center relative z-10">
-                  <div className="p-4 rounded-2xl bg-primary/10 text-primary group-hover:scale-110 transition-transform duration-300 mb-4">
+            {services.map((service) => (
+              <Card key={service.title} className="group relative flex flex-col overflow-hidden border bg-card transition-colors duration-300 hover:border-primary/40">
+                <CardHeader className="relative z-10 items-center text-center">
+                  <div className="mb-4 rounded-xl bg-primary/10 p-4 text-primary">
                     {service.icon}
                   </div>
                   <CardTitle className="text-2xl font-headline">{service.title}</CardTitle>
@@ -98,7 +96,7 @@ export default function ServicesPage() {
                   </ul>
                 </CardContent>
                 <CardFooter className="relative z-10">
-                  <Button asChild className="w-full transition-all duration-300 hover:scale-105 shadow-sm hover:shadow-md" size="lg">
+                  <Button asChild className="w-full" size="lg">
                     <Link href={service.link}>
                       View Plans <ArrowRight className="ml-2 size-4" />
                     </Link>
@@ -109,6 +107,7 @@ export default function ServicesPage() {
           </div>
         </div>
       </section>
+      <Footer />
     </div>
   );
 }

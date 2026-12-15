@@ -1,160 +1,117 @@
-<div align="center">
-  <img src="public/favicon.svg" alt="Apex VPS Logo" width="100" height="100" />
-</div>
+# ApexVPS
 
-<div align="center">
-  <h1 align="center">Apex VPS ⚡ High Performance Hosting Platform</h1>
-  <p align="center">
-    A next generation, <strong>Hosting store</strong> built to deliver blazing fast VPS, RDP, and Dedicated Server solutions for businesses.
-  </p>
-  <div align="center">
-    <img src="https://img.shields.io/badge/Next.js-15.x-black?logo=next.js&style=for-the-badge" height="40" alt="Next.js logo" />
-    <img src="https://img.shields.io/badge/React-18.x-blue?logo=react&style=for-the-badge" height="40" alt="React logo" />
-    <img src="https://img.shields.io/badge/Tailwind_CSS-3.x-38B2AC?logo=tailwindcss&logoColor=white&style=for-the-badge" height="40" alt="Tailwind CSS logo" />
-    <img src="https://img.shields.io/badge/ShadCN_UI-1.x-000000?logo=shadcn&style=for-the-badge" height="40" alt="ShadCN UI logo" />
-  </div>
-</div>
+A hosting storefront and marketing site for ApexVPS: Linux VPS, Windows RDP and
+dedicated servers, with a Groq powered chat assistant.
 
----
+Built with Next.js (App Router), React, TypeScript and Tailwind CSS, using
+shadcn/ui components on top of Radix UI.
 
-### 🧠 What is it
+## Requirements
 
-**ApexVPS** is a **high performance hosting platform** that combines AI intelligence with lightning fast infrastructure to deliver VPS, RDP, and Dedicated Server solutions.
-It’s designed for developers, businesses, and entrepreneurs seeking reliability, transparency, and speed all wrapped in a modern, responsive experience.
+- Node.js 20 or newer (this repo was last run on Node 26)
+- pnpm (the lockfile is `pnpm-lock.yaml`)
 
----
+`pnpm-workspace.yaml` lists the only dependency allowed to run build scripts
+(`sharp`, for image optimization), so installs never stop on an "ignored
+builds" prompt.
 
-### 💡 Why it is
+## Quick start
 
-Modern hosting demands **automation, reliability, and intelligent support**.
-**ApexVPS** bridges that gap by introducing **AI powered interactivity**, **global server coverage**, & **instant provisioning**, ensuring both technical performance and user convenience.
+1. Install dependencies:
 
----
+   ```bash
+   pnpm install
+   ```
 
-### ⚙️ What is the Problem
+2. Copy the example env file and fill in what you need:
 
-The hosting industry still faces major user pain points:
+   ```bash
+   cp .env.example .env.local
+   ```
 
-- ⏱️ **Performance bottlenecks** caused by slow hardware and congested networks
-- 🌍 **High latency** for users in different regions
-- ⚠️ **Unreliable uptime** and delayed provisioning
-- 🤖 **Lack of instant support** or helpful chat systems
-- 💰 **Hidden costs and unclear pricing**
+3. Start the dev server:
 
----
+   ```bash
+   pnpm dev
+   ```
 
-### 🧩 What is the Solution
+   The site runs at http://localhost:3000.
 
-**ApexVPS** solves these with a robust, scalable architecture:
+## Scripts
 
-- ⚡ **Next.js & ShadCN powered UI** for speed and elegance
-- 🌐 **21+ global server locations** for low latency access
-- 🔐 **Secure & DDoS protected infrastructure**
-- 💾 **NVMe SSD storage** and **25 Tbps+ network capacity**
-- 🧠 **Full admin control** and transparent pricing
-- 🧱 **Modern SSR + SEO optimized** architecture
+| Command | What it does |
+| --- | --- |
+| `pnpm dev` | Start the dev server on port 3000 |
+| `pnpm build` | Typecheck, then build for production |
+| `pnpm start` | Serve the production build |
+| `pnpm typecheck` | Run the TypeScript compiler with no output |
 
----
+## Environment variables
 
-### 🚀 Result
+All are optional for a local run, but the chat assistant needs its key.
 
-A complete, next gen hosting storefront that:
+| Name | Used for |
+| --- | --- |
+| `GROQ_API_KEY` | Server key for the AI chat assistant (Groq) |
+| `GROQ_MODEL` | Optional Groq model id, defaults to `openai/gpt-oss-20b` |
+| `NEXT_PUBLIC_SITE_URL` | Canonical site URL |
+| `NEXT_PUBLIC_GA_ID` | Google Analytics 4 measurement id |
+| `NEXT_PUBLIC_WHMCS_URL` | WHMCS client area URL for checkout links |
+| `WHMCS_API_IDENTIFIER` | WHMCS API credential (server only) |
+| `WHMCS_API_SECRET` | WHMCS API secret (server only) |
 
-- Offers **instant setup** and **global coverage**
-- Enhances **customer trust** through clear pricing and reliability
-- Improves **sales & conversions** with interactive AI support
-- Provides **enterprise grade speed, uptime, and scalability**
+Never commit real keys. `.env` and `.env.*` are ignored by git, except
+`.env.example`.
 
----
-
-### 🛠️ Technology Used
-
-**Frontend:** Next.js • React • Tailwind CSS • ShadCN UI
-**AI Engine:** Google Genkit
-**Hosting Infrastructure:** NVMe SSD • DDoS Protected Network (25+ Tbps)
-**Deployment:** Node.js • Vercel / Cloud Platforms
-
----
-
-### 🧠 AI Chatbot Flow
-
-The **Apex AI chatbot**, powered by **Google’s Genkit**, acts as an intelligent sales and support assistant.
-
-**Workflow:**
-
-1. User sends a message via the `WhatsAppWidget`.
-2. Request triggers the `chatWithBot` server function in `src/ai/flows/chatFlow.ts`.
-3. The Genkit flow sends the prompt to the **Google Gemini** model.
-4. The model replies as “Apex,” the hosting assistant.
-5. Response is returned and displayed to the user.
+## Project structure
 
 ```
-[User] → [WhatsAppWidget.tsx] → [chatFlow.ts (Server Action)] → [Genkit AI Flow] → [Google AI]
-  ↑                                                                                  |
-  └─────────────────────────────── [Response Returned] ───────────────────────────────┘
+src/
+├── app/                  # App Router pages, layouts, API routes
+│   ├── api/              # chat, contact, newsletter, analytics endpoints
+│   ├── pricing/          # Pricing page
+│   └── services/         # Services page
+├── components/
+│   ├── common/           # Header, Footer, ChatWidget, forms
+│   ├── pricing/          # Pricing page pieces
+│   └── ui/               # The shadcn/ui primitives the app actually uses
+├── hooks/                # Custom hooks
+├── lib/                  # Data, types, Groq client, WHMCS config
+└── proxy.ts              # Next.js 16 proxy (HTTPS redirect)
 ```
 
----
+Only the components that are actually used are kept. The app icon and favicon
+come from `src/app/icon.tsx` and `src/app/apple-icon.tsx`, which draw the same
+server rack mark as the navbar logo in `src/components/common/Logo.tsx`.
 
-### 🏗️ Project Structure
+## How the chat assistant works
 
-```
-/
-├── public/                  # Static assets (images, fonts, etc.)
-├── src/
-│   ├── app/                 # Next.js App Router (pages, layouts)
-│   ├── ai/                  # Genkit AI flows and configuration
-│   ├── components/          # Reusable React components
-│   ├── hooks/               # Custom hooks
-│   └── lib/                 # Utilities, data, and types
-├── next.config.ts           # Next.js configuration
-├── tailwind.config.ts       # Tailwind configuration
-└── tsconfig.json            # TypeScript configuration
-```
+1. The visitor opens `ChatWidget` and sends a message.
+2. The widget posts the last messages to `POST /api/chat`.
+3. That route validates the payload with Zod, adds the Apex system prompt and
+   calls Groq's OpenAI compatible endpoint with streaming on.
+4. Groq's server-sent events are converted to a plain text stream, which the
+   widget renders token by token.
 
----
+If `GROQ_API_KEY` is missing the route returns a friendly error and the rest of
+the site keeps working.
 
-### 🧱 Production Ready Features
+## Design notes
 
-- ✅ Server Side Rendering (SEO optimized)
-- ✅ Secure headers & HTTPS enforcement
-- ✅ Functional forms with validation
-- ✅ Error boundaries & custom 404 page
-- ✅ Analytics & structured data support
-- ✅ Lazy loading & performance optimization
-- ✅ Type safe with full TypeScript
-- ✅ Sitemap & Robots.txt generation
+- Light theme only. There is no dark mode or theme switcher.
+- Scrollbars are hidden everywhere with CSS while every scroll container keeps
+  working (wheel, touch, keyboard). See the base layer in `src/app/globals.css`.
+- The 404 page is standalone: no footer, and it shares the header only.
+- The favicon and app icons are generated from `src/app/icon.tsx` and
+  `src/app/apple-icon.tsx`, using the same mark as the navbar logo.
 
----
+## Deployment
 
-### 🌐 Next Steps
+`next.config.ts` sets `output: "standalone"`, so the production server can be
+shipped as a small self-contained bundle after `pnpm build`. Long lived caching
+is applied only to hashed assets under `/_next/static`; pages keep default
+caching.
 
-**Before Launch**
+## License
 
-1. Configure email (SendGrid/Resend)
-2. Add real logo and OG image
-3. Update social links
-4. Set up Google Analytics
-5. Configure WHMCS integration
-6. (Optional) Add database for persistence
-
-**After Launch**
-
-- 🧭 Client dashboard for service management
-- 📰 Blog / Knowledge Base
-- 📊 Real time server status page
-- 🤝 Affiliate & referral system
-- 🌍 Multi language support
-- ⭐ Real customer testimonials
-
----
-
-### 📜 License
-
-Licensed under the **MIT License** open for personal, educational, and commercial use.
-
----
-
-<div align="center">
-  Designed and Developed with ⚡ by <strong>Muhammad Tanveer Abbas</strong> 🚀
-</div>
+MIT. See `LICENSE`.

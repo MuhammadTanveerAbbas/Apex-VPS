@@ -1,0 +1,57 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# Next.js build output
+.next/
+out/
+build/
+.vercel
+.turbo
+next-env.d.ts
+
+# Production
+dist/
+*.tsbuildinfo
+
+# Environment files (never commit real secrets)
+.env
+.env.*
+!.env.example
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Coverage and testing
+coverage/
+*.lcov
+.nyc_output/
+
+# Misc
+.DS_Store
+*.pem
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+
+# Debug
+npm-debug.log*
+.pnpm-debug.log*
+
+# Local tooling
+lighthouse-report.html
+unslop-story/
+unslop-story.mp4

@@ -1,0 +1,4 @@
+# pnpm settings for this workspace.
+# Build scripts are only allowed for the packages listed here.
+allowBuilds:
+  sharp: true
