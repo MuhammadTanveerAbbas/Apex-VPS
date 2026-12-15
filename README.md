@@ -1,52 +1,107 @@
-# ApexVPS
+<div align="center">
+  <img src="public/apple-icon.png" alt="ApexVPS Icon" width="100" height="100" />
+</div>
 
-A hosting storefront and marketing site for ApexVPS: Linux VPS, Windows RDP and
-dedicated servers, with a Groq powered chat assistant.
+<div align="center">
+  <h1 align="center">ApexVPS 🖥️ Hosting Storefront 🌐</h1>
+  <p align="center">
+    A modern, feature rich <strong>hosting marketing platform</strong> built for Linux VPS, Windows RDP and dedicated servers, with a Groq powered chat assistant.
+  </p>
+  <div align="center">
+    <img src="https://img.shields.io/badge/Next.js-000000?logo=nextdotjs&logoColor=white&style=for-the-badge" height="40" alt="Next.js logo" />
+    <img src="https://img.shields.io/badge/React-61DAFB?logo=react&logoColor=black&style=for-the-badge" height="40" alt="React logo" />
+    <img src="https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white&style=for-the-badge" height="40" alt="TypeScript logo" />
+    <img src="https://img.shields.io/badge/Tailwind_CSS-06B6D4?logo=tailwindcss&logoColor=black&style=for-the-badge" height="40" alt="Tailwind CSS logo" />
+  </div>
+</div>
 
-Built with Next.js (App Router), React, TypeScript and Tailwind CSS, using
-shadcn/ui components on top of Radix UI.
+---
 
-## Requirements
+### 🧠 What is it
 
-- Node.js 20 or newer (this repo was last run on Node 26)
-- pnpm (the lockfile is `pnpm-lock.yaml`)
+**ApexVPS** is a modern **hosting storefront and marketing site** for Linux VPS, Windows RDP and dedicated server plans.
+It combines a clean, conversion focused design with a Groq powered AI chat assistant to help visitors find the right plan.
 
-`pnpm-workspace.yaml` lists the only dependency allowed to run build scripts
-(`sharp`, for image optimization), so installs never stop on an "ignored
-builds" prompt.
+---
 
-## Quick start
+### 💡 Why it is
 
-1. Install dependencies:
+Hosting providers need a storefront that is **fast, clear and trustworthy**.
+**ApexVPS** delivers that by pairing a polished UI with an intelligent chat assistant that answers questions in real time, reducing friction before checkout.
 
+---
+
+### ⚙️ What is the Problem
+
+Many hosting storefronts:
+- Overwhelm visitors with cluttered pricing tables and confusing options
+- Lack real time support, leaving potential customers without answers
+- Use outdated UI that does not reflect the quality of the underlying infrastructure
+
+---
+
+### 🧩 What is the Solution
+
+**ApexVPS** introduces:
+- 🖥️ **Clean pricing pages** for VPS, RDP and dedicated plans
+- 🤖 **AI chat assistant** powered by Groq for instant visitor support
+- 📱 **Responsive, mobile first design** for seamless browsing on any device
+- 🎨 **Modern UI** built with shadcn/ui on top of Radix UI primitives
+- 📧 **Contact and newsletter forms** for customer engagement
+- 📊 **Analytics integration** via Google Analytics 4
+
+---
+
+### 🚀 Result
+
+A complete, modern hosting storefront that:
+- Presents plans clearly with elegant, conversion optimized layouts
+- Supports visitors instantly through a streaming AI chat assistant
+- Builds trust through a professional, consistent visual identity
+- Deploys as a lightweight standalone bundle ready for any server
+
+---
+
+### 🛠️ Technology Used
+
+**Framework:** Next.js (App Router) • React • TypeScript
+**Styling:** Tailwind CSS • shadcn/ui • Radix UI
+**AI:** Groq (OpenAI compatible streaming endpoint)
+**Deployment:** Standalone Next.js bundle
+
+---
+
+### ⚡ Getting Started
+
+**Requirements:** Node.js 20 or newer, pnpm
+
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/muhammadtanveerabbas/apex-vps.git
+   cd apex-vps
+   ```
+
+2. **Install dependencies**
    ```bash
    pnpm install
    ```
 
-2. Copy the example env file and fill in what you need:
-
+3. **Set up environment variables**
    ```bash
    cp .env.example .env.local
    ```
 
-3. Start the dev server:
-
+4. **Run the development server**
    ```bash
    pnpm dev
    ```
 
-   The site runs at http://localhost:3000.
+5. **Access the app**
+   Visit **[http://localhost:3000](http://localhost:3000)** in your browser.
 
-## Scripts
+---
 
-| Command | What it does |
-| --- | --- |
-| `pnpm dev` | Start the dev server on port 3000 |
-| `pnpm build` | Typecheck, then build for production |
-| `pnpm start` | Serve the production build |
-| `pnpm typecheck` | Run the TypeScript compiler with no output |
-
-## Environment variables
+### 🔑 Environment Variables
 
 All are optional for a local run, but the chat assistant needs its key.
 
@@ -60,10 +115,11 @@ All are optional for a local run, but the chat assistant needs its key.
 | `WHMCS_API_IDENTIFIER` | WHMCS API credential (server only) |
 | `WHMCS_API_SECRET` | WHMCS API secret (server only) |
 
-Never commit real keys. `.env` and `.env.*` are ignored by git, except
-`.env.example`.
+Never commit real keys. `.env` and `.env.*` are git ignored, except `.env.example`.
 
-## Project structure
+---
+
+### 📁 Project Structure
 
 ```
 src/
@@ -74,44 +130,31 @@ src/
 ├── components/
 │   ├── common/           # Header, Footer, ChatWidget, forms
 │   ├── pricing/          # Pricing page pieces
-│   └── ui/               # The shadcn/ui primitives the app actually uses
+│   └── ui/               # shadcn/ui primitives
 ├── hooks/                # Custom hooks
 ├── lib/                  # Data, types, Groq client, WHMCS config
-└── proxy.ts              # Next.js 16 proxy (HTTPS redirect)
+└── proxy.ts              # Next.js proxy (HTTPS redirect)
 ```
 
-Only the components that are actually used are kept. The app icon and favicon
-come from `src/app/icon.tsx` and `src/app/apple-icon.tsx`, which draw the same
-server rack mark as the navbar logo in `src/components/common/Logo.tsx`.
+---
 
-## How the chat assistant works
+### 💬 How the Chat Assistant Works
 
 1. The visitor opens `ChatWidget` and sends a message.
-2. The widget posts the last messages to `POST /api/chat`.
-3. That route validates the payload with Zod, adds the Apex system prompt and
-   calls Groq's OpenAI compatible endpoint with streaming on.
-4. Groq's server-sent events are converted to a plain text stream, which the
-   widget renders token by token.
+2. The widget posts the conversation to `POST /api/chat`.
+3. The route validates the payload with Zod, adds the Apex system prompt and calls Groq with streaming on.
+4. Groq's server-sent events are converted to a plain text stream, rendered token by token in the widget.
 
-If `GROQ_API_KEY` is missing the route returns a friendly error and the rest of
-the site keeps working.
+If `GROQ_API_KEY` is missing the route returns a friendly error and the rest of the site keeps working.
 
-## Design notes
+---
 
-- Light theme only. There is no dark mode or theme switcher.
-- Scrollbars are hidden everywhere with CSS while every scroll container keeps
-  working (wheel, touch, keyboard). See the base layer in `src/app/globals.css`.
-- The 404 page is standalone: no footer, and it shares the header only.
-- The favicon and app icons are generated from `src/app/icon.tsx` and
-  `src/app/apple-icon.tsx`, using the same mark as the navbar logo.
+### 📜 License
 
-## Deployment
+Licensed under the **MIT License** open for personal, educational, and commercial use.
 
-`next.config.ts` sets `output: "standalone"`, so the production server can be
-shipped as a small self-contained bundle after `pnpm build`. Long lived caching
-is applied only to hashed assets under `/_next/static`; pages keep default
-caching.
+---
 
-## License
-
-MIT. See `LICENSE`.
+<div align="center">
+Designed and Developed with 🖥️ by <strong>Muhammad Tanveer Abbas</strong> 🌟
+</div>
