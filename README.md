@@ -64,7 +64,7 @@ A complete, modern hosting storefront that:
 
 ### 🛠️ Technology Used
 
-**Framework:** Next.js (App Router) • React • TypeScript
+**Framework:** Next.js (App Router) • React JS • TypeScript
 **Styling:** Tailwind CSS • shadcn/ui • Radix UI
 **AI:** Groq (OpenAI compatible streaming endpoint)
 **Deployment:** Standalone Next.js bundle
